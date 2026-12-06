@@ -75,7 +75,8 @@
     facts: (b) => `<div class="facts${b.wide ? ' wide span' : ''}">${b.items.map((f) =>
       `<div class="fact"><span class="fact-value">${inline(f.value)}</span><p>${inline(f.text)}</p></div>`).join('')}</div>`,
     quote: (b) => `<blockquote class="quote span"><p>“${inline(b.text)}”</p><cite>${inline(b.source)}</cite></blockquote>`,
-    takeaways: (b) => `<section class="takeaways span" aria-label="Key takeaways"><h3>Key takeaways</h3>${listHTML(b.items)}</section>`,
+    takeaways: (b) => `<section class="takeaways span" aria-label="Key takeaways"><h3>Key takeaways</h3>${
+      b.pending ? `<p class="pending-note">${inline(b.pending)}</p>` : listHTML(b.items)}</section>`,
     howto: (b) => `<ul class="howto">${b.items.map(([k, v]) => `<li><strong>${inline(k)}</strong>${inline(v)}</li>`).join('')}</ul>`,
     imprint: (b) => `<dl class="imprint">${b.rows.map(([k, v]) => `<dt>${inline(k)}</dt><dd>${inline(v)}</dd>`).join('')}</dl>`,
     contents: (b) => `<ol class="contents">${b.items.map((it) =>
@@ -85,7 +86,15 @@
     compare: (b) => `<div class="compare span"><p class="compare-cap">${inline(b.caption)}</p><div class="compare-grid">${b.cols.map((c) =>
       `<div class="compare-col"><h4>${inline(c.head)}</h4><p class="sub">${inline(c.sub)}</p>${listHTML(c.items)}</div>`).join('')}</div></div>`,
     explorer: (b) => explorerHTML(b.id),
+    // a tinted panel holding other blocks, with an optional inset beside the text
+    box: (b) => `<section class="box span${b.bottom ? ' bottom' : ''}${b.inset ? ' has-inset' : ''}" aria-label="${esc(b.title)}">
+      <h3>${inline(b.title)}</h3>
+      <div class="box-body"><div class="box-text">${b.blocks.map(renderBlock).join('')}</div>${b.inset ? renderBlock(b.inset) : ''}</div></section>`,
+    // marks where a figure that does not exist yet will go
+    placeholder: (b) => `<div class="placeholder" role="img" aria-label="${esc(b.text)}"><span>${inline(b.text)}</span></div>`,
+    logos: () => LOGOS.replace('class="logos"', 'class="logos-row"'),
   };
+  const renderBlock = (b) => (BLOCKS[b.t] ? BLOCKS[b.t](b) : '');
 
   function folio(i, p) {
     const ch = chapterOf(p.chapter);
@@ -141,6 +150,7 @@
       return el;
     }
     if (p.tone) el.classList.add(`tone-${p.tone}`);
+    if (p.blank) el.classList.add('is-blank');
     el.setAttribute('aria-label', `Page ${i}`);
     let band = '';
     if (p.opener) {
@@ -149,8 +159,8 @@
         <span class="band-n" aria-hidden="true">${ch.n}</span>
         <p class="band-title">${inline(ch.title)}</p></header>`;
     }
-    const cols = p.cols || 2;
-    const body = p.blocks.map((b) => (BLOCKS[b.t] ? BLOCKS[b.t](b) : '')).join('');
+    const cols = p.cols || 1;
+    const body = p.blocks.map(renderBlock).join('');
     el.innerHTML = `${band}<div class="flow cols-${cols}">${body}</div>${folio(i, p)}`;
     return el;
   }
@@ -181,9 +191,10 @@
       return `<p class="x-head">${esc(t.label)}</p><div class="x-cols">${t.rows.map((r) =>
         `<div><h4>${esc(r.label)}</h4><p>${inline(r.text)}</p></div>`).join('')}</div>`;
     }
-    return `<p class="x-head">${esc(t.label)}</p>${t.rows.map((r) => {
+    return `<p class="x-head">${esc(t.title || t.label)}</p>${t.rows.map((r) => {
       const tag = r.tag ? `<span class="tag tag-${r.tag}">${esc(x.tags[r.tag].label)}</span>` : '';
-      return `<div class="x-row"><h4>${esc(r.label)}</h4><p>${tag}${inline(r.text)}</p></div>`;
+      const body = r.items ? listHTML(r.items) : `<p>${tag}${inline(r.text)}</p>`;
+      return `<div class="x-row"><h4>${esc(r.label)}</h4>${body}</div>`;
     }).join('')}`;
   }
 
@@ -220,7 +231,7 @@
 
   // chapter tabs
   $('#tabs').innerHTML = C.chapters.map((c) =>
-    `<button type="button" class="tab" data-goto="${c.start}" data-chapter="${c.id}">${c.n ? `<span class="tab-n">${c.n}</span>` : ''}${esc(c.label)}</button>`).join('');
+    `<button type="button" class="tab" data-goto="${c.go ?? c.start}" data-chapter="${c.id}">${c.n ? `<span class="tab-n">${c.n}</span>` : ''}${esc(c.label)}</button>`).join('');
 
   // icons
   $('#prev').innerHTML = icon('prev');

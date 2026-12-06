@@ -275,6 +275,12 @@ button { font: inherit; color: inherit; }
 .flow { flex: 1; min-height: 0; }
 .flow.cols-2 { column-count: 2; column-gap: 2em; column-fill: balance; }
 .flow.cols-2 > .span { column-span: all; }
+/* one-column pages stack their blocks; a closing takeaways box, or a block
+   marked bottom, sits at the foot of the page */
+.flow.cols-1 { display: flex; flex-direction: column; }
+.flow.cols-1 > .bottom,
+.flow.cols-1 > .takeaways:last-child { margin-top: auto; }
+.flow.cols-1 > .explorer { flex: 1; height: auto; min-height: 0; }
 
 .folio {
   position: absolute;
@@ -450,6 +456,42 @@ button { font: inherit; color: inherit; }
 .takeaways .list li { margin-bottom: 0.55em; }
 .takeaways .list li::before { background: var(--ridge-red); } /* takeaway bullet colour */
 .takeaways .term { color: var(--ridge-blue); }
+.takeaways .pending-note { margin: 0 0 0.6em; font-style: italic; color: var(--on-night-muted); }
+
+/* --- info box (the green boxes in the page structure): adjust box colour here */
+.box {
+  margin: 0.4em 0 1em;
+  padding: 1.2em 1.4em 0.8em;
+  border-radius: var(--radius);
+  background: var(--atlantic-tint);
+  break-inside: avoid;
+}
+.box > h3 { margin: 0 0 0.6em; font-size: 1.3em; }
+.box p { font-size: 1.05em; }
+.box.has-inset .box-body { display: grid; grid-template-columns: 1fr 34%; gap: 1.4em; align-items: start; }
+.box .words { grid-template-columns: 1fr 1fr; gap: 1.1em 1.6em; margin: 0.9em 0 0.4em; }
+.box .word { font-size: 2em; color: var(--night); }
+.box .word b { color: var(--signal-ink); }  /* the letters that spell AMOC, on a light box */
+.box .words p { margin: 0.3em 0 0; font-size: 1em; line-height: 1.45; color: var(--ink); }
+
+/* --- placeholder for a figure that does not exist yet ------------------------ */
+.placeholder {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 3 / 4;
+  padding: 1em;
+  border: 1px dashed var(--ink-muted);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.55);
+  color: var(--ink-muted);
+  font-size: 0.88em;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* --- partner logos on the inside cover: adjust logo height here ------------ */
+.logos-row { display: flex; justify-content: space-between; align-items: center; height: 3em; margin: 0 0 2.6em; }
+.logos-row img { height: 100%; width: auto; display: block; }
 
 /* --- "How to read" list on the inside cover --------------------------------- */
 .howto { margin: 0 0 1.6em; padding: 0; list-style: none; border-top: 1px solid var(--rule); }
@@ -538,6 +580,8 @@ button { font: inherit; color: inherit; }
 .x-row:first-of-type { padding-top: 0; }
 .x-row h4 { margin: 0; font-size: 1em; font-weight: 700; color: var(--night); }
 .x-row p { margin: 0; font-size: 1.05em; }
+.x-row .list { margin: 0; }
+.x-row .list li { margin-bottom: 0.3em; font-size: 1.05em; }
 .tag {
   display: inline-block;
   margin: 0 0.5em 0.3em 0;
@@ -641,6 +685,11 @@ button { font: inherit; color: inherit; }
 .mode-read .compare-grid { grid-template-columns: 1fr; }
 .mode-read .word { font-size: 2.6em; }
 .mode-read .folio { bottom: 1.3em; left: 1.4em; right: 1.4em; }
+.mode-read .page.is-blank { display: none; }
+.mode-read .box.has-inset .box-body { grid-template-columns: 1fr; }
+.mode-read .box .placeholder { aspect-ratio: 16 / 9; }
+.mode-read .box .words { grid-template-columns: 1fr; }
+.mode-read .logos-row { height: 2.2em; }
 
 /* ==========================================================================
    Dialogs: all pages, enlarged figure, glossary
