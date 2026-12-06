@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>AMOC in Focus · Key findings</title>
+  <meta name="description" content="An interactive summary of the AMOC in Focus Report: what the Atlantic Meridional Overturning Circulation is, how it is changing, and what a weakening would mean.">
+  <meta name="theme-color" content="#191622">
+  <!-- Draft: keep out of search engines until the content is final -->
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+  <link rel="preload" as="image" href="assets/cover/ridges.webp">
+  <link rel="stylesheet" href="css/book.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="topbar">
+      <button class="brand" type="button" data-goto="0" aria-label="Go to the cover">AMOC in Focus</button>
+      <nav class="tabs" id="tabs" aria-label="Chapters"></nav>
+    </header>
+
+    <main class="stage" id="stage">
+      <button class="turn turn-prev" id="prev" type="button" aria-label="Previous page"></button>
+      <div class="viewport" id="viewport">
+        <div class="sizer" id="sizer">
+          <div class="book" id="book" aria-live="off">
+            <div class="shift" id="shift"></div>
+          </div>
+        </div>
+      </div>
+      <button class="turn turn-next" id="next" type="button" aria-label="Next page"></button>
+    </main>
+
+    <footer class="toolbar">
+      <p class="counter" id="counter" aria-live="polite"></p>
+      <div class="tools">
+        <button class="tool" id="btn-thumbs" type="button" aria-label="All pages" title="All pages"></button>
+        <button class="tool" id="btn-zoom-out" type="button" aria-label="Zoom out" title="Zoom out"></button>
+        <button class="tool" id="btn-zoom-in" type="button" aria-label="Zoom in" title="Zoom in"></button>
+        <button class="tool" id="btn-full" type="button" aria-label="Full screen" title="Full screen"></button>
+      </div>
+    </footer>
+  </div>
+
+  <dialog class="sheet" id="thumbs" aria-labelledby="thumbs-title">
+    <div class="sheet-head">
+      <h2 id="thumbs-title">All pages</h2>
+      <button class="tool tool-light" type="button" data-close aria-label="Close"></button>
+    </div>
+    <div class="thumb-grid" id="thumb-grid"></div>
+  </dialog>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Enlarged figure">
+    <button class="tool lightbox-close" type="button" data-close aria-label="Close"></button>
+    <figure>
+      <img id="lightbox-img" alt="">
+      <figcaption id="lightbox-cap"></figcaption>
+    </figure>
+  </dialog>
+
+  <div class="gloss" id="gloss" popover role="dialog" aria-labelledby="gloss-term">
+    <p class="gloss-term" id="gloss-term"></p>
+    <p class="gloss-text" id="gloss-text"></p>
+  </div>
+
+  <noscript><p class="noscript">This interactive summary needs JavaScript.</p></noscript>
+
+  <script src="js/icons.js"></script>
+  <script src="js/content-data.js"></script>
+  <script src="js/book.js"></script>
+</body>
+</html>
