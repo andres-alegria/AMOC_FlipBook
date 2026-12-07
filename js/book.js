@@ -470,7 +470,16 @@
     anims.push(shadeFront.animate([{ opacity: outward[0] }, { opacity: outward[1] }], opts));
     anims.push(shadeBack.animate([{ opacity: 0.28 }, { opacity: 0 }], opts));
 
-    if (!single) {
+    // swap the faces when the page stands on its edge (halfway): Safari does not always
+    // hide a face that has turned away, and shows it mirrored instead
+    const hideAtHalf = [{ opacity: 1 }, { opacity: 1, offset: 0.5 }, { opacity: 0, offset: 0.5 }, { opacity: 0 }];
+    const showAtHalf = [{ opacity: 0 }, { opacity: 0, offset: 0.5 }, { opacity: 1, offset: 0.5 }, { opacity: 1 }];
+    const backFirst = single && !fwd;
+    anims.push($('.face-front', leaf).animate(backFirst ? showAtHalf : hideAtHalf, opts));
+    anims.push($('.face-back', leaf).animate(backFirst ? hideAtHalf : showAtHalf, opts));
+
+    // move the book sideways only when the turn opens or closes it (cover, back cover)
+    if (!single && shiftOf(from) !== shiftOf(to)) {
       anims.push(shift.animate(
         [{ transform: `translateX(${shiftOf(from)}px)` }, { transform: `translateX(${shiftOf(to)}px)` }],
         opts));
