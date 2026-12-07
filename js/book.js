@@ -43,7 +43,8 @@
       .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
       .replace(/\{g:([a-z]+)\|([^}]+)\}/g, (_, k, t) =>
         C.glossary[k] ? `<button type="button" class="term" data-term="${k}" aria-haspopup="dialog">${t}</button>` : t)
-      .replace(/\{goto:(\d+)\|([^}]+)\}/g, '<button type="button" class="goto" data-goto="$1">$2</button>');
+      .replace(/\{goto:(\d+)\|([^}]+)\}/g, '<button type="button" class="goto" data-goto="$1">$2</button>')
+      .replace(/\n/g, '<br>');   // a line break kept from the source
   }
 
   const chapterOf = (id) => C.chapters.find((c) => c.id === id);
@@ -52,7 +53,9 @@
   function figure(b) {
     const f = C.figures[b.id];
     if (!f) return '';
-    return `<figure class="fig span${b.narrow ? ' narrow' : ''}">
+    // `width` (e.g. '60%') sets a narrower figure, centred, where a page is full
+    const width = b.width ? ` style="width:${esc(b.width)};margin-inline:auto"` : '';
+    return `<figure class="fig span${b.narrow ? ' narrow' : ''}"${width}>
       ${b.title ? `<p class="fig-title">${inline(b.title)}</p>` : ''}
       <button type="button" class="fig-btn" data-fig="${b.id}" aria-label="Enlarge figure">
         <img src="${f.src}" width="${f.w}" height="${f.h}" alt="${esc(f.alt)}" loading="lazy" decoding="async">
@@ -75,12 +78,15 @@
     facts: (b) => `<div class="facts${b.wide ? ' wide span' : ''}">${b.items.map((f) =>
       `<div class="fact"><span class="fact-value">${inline(f.value)}</span><p>${inline(f.text)}</p></div>`).join('')}</div>`,
     quote: (b) => `<blockquote class="quote span"><p>“${inline(b.text)}”</p><cite>${inline(b.source)}</cite></blockquote>`,
-    takeaways: (b) => `<section class="takeaways span" aria-label="Key takeaways"><h3>Key takeaways</h3>${
+    takeaways: (b) => `<section class="takeaways span" aria-label="${esc(b.title || 'Key takeaways')}"><h3>${inline(b.title || 'Key takeaways')}</h3>${
       b.pending ? `<p class="pending-note">${inline(b.pending)}</p>` : listHTML(b.items)}</section>`,
     howto: (b) => `<ul class="howto">${b.items.map(([k, v]) => `<li><strong>${inline(k)}</strong>${inline(v)}</li>`).join('')}</ul>`,
     imprint: (b) => `<dl class="imprint">${b.rows.map(([k, v]) => `<dt>${inline(k)}</dt><dd>${inline(v)}</dd>`).join('')}</dl>`,
+    // an entry without a page is listed but not linked (its section is not in the book yet)
     contents: (b) => `<ol class="contents">${b.items.map((it) =>
-      `<li class="${it.major ? 'major' : ''}"><button type="button" data-goto="${it.page}"><span>${inline(it.label)}</span><span class="pg">${it.page}</span></button></li>`).join('')}</ol>`,
+      `<li class="${it.major ? 'major' : ''}">${it.page == null
+        ? `<span class="entry"><span>${inline(it.label)}</span></span>`
+        : `<button type="button" data-goto="${it.page}"><span>${inline(it.label)}</span><span class="pg">${it.page}</span></button>`}</li>`).join('')}</ol>`,
     words: (b) => `<ul class="words">${b.items.map(([w, d]) =>
       `<li><span class="word"><b>${w[0]}</b>${w.slice(1)}</span><p>${inline(d)}</p></li>`).join('')}</ul>`,
     compare: (b) => `<div class="compare span"><p class="compare-cap">${inline(b.caption)}</p><div class="compare-grid">${b.cols.map((c) =>
@@ -89,7 +95,7 @@
     // a tinted panel holding other blocks, with an optional inset beside the text
     box: (b) => `<section class="box span${b.bottom ? ' bottom' : ''}${b.inset ? ' has-inset' : ''}" aria-label="${esc(b.title)}">
       <h3>${inline(b.title)}</h3>
-      <div class="box-body"><div class="box-text">${b.blocks.map(renderBlock).join('')}</div>${b.inset ? renderBlock(b.inset) : ''}</div></section>`,
+      <div class="box-body"><div class="box-text">${b.inset ? `<div class="box-inset">${renderBlock(b.inset)}</div>` : ''}${b.blocks.map(renderBlock).join('')}</div></div></section>`,
     // marks where a figure that does not exist yet will go
     placeholder: (b) => `<div class="placeholder" role="img" aria-label="${esc(b.text)}"><span>${inline(b.text)}</span></div>`,
     logos: () => LOGOS.replace('class="logos"', 'class="logos-row"'),
@@ -126,9 +132,7 @@
     return `<img class="cover-art" src="assets/cover/ridges.webp" alt="" decoding="async">
       <div class="back-text">
         <h2>AMOC in Focus</h2>
-        <p>This summary is based on the AMOC in Focus Report, written by the 73 authors of the AMOC Assessment Initiative, who devoted their knowledge, expertise and time to it. We thank everybody involved for their commitment.</p>
-        <p>Read the full report: <span class="pending">link to follow</span></p>
-        <p>The AMOC in Focus initiative is supported by the MAGICA project, funded by the European Union’s Horizon Europe Programme.</p>
+        ${C.meta.back.map((t) => `<p>${inline(t)}</p>`).join('')}
       </div>
       ${WAVE}${LOGOS}`;
   }
@@ -157,7 +161,7 @@
       const ch = chapterOf(p.opener);
       band = `<header class="band" style="background-position:${ch.art || '50% 50%'}">
         <span class="band-n" aria-hidden="true">${ch.n}</span>
-        <p class="band-title">${inline(ch.title)}</p></header>`;
+        <p class="band-title">${inline(ch.title || ch.label)}</p></header>`;
     }
     const cols = p.cols || 1;
     const body = p.blocks.map(renderBlock).join('');
@@ -168,14 +172,15 @@
   /* --- explorers ------------------------------------------------------------ */
   function explorerHTML(id) {
     const x = C.explorers[id];
-    const legend = x.tags
+    // a legend only when the tags carry an explanation
+    const legend = x.tags && Object.values(x.tags).some((t) => t.text)
       ? `<p class="x-legend">${Object.entries(x.tags).map(([k, t]) =>
-        `<span><span class="tag tag-${k}">${esc(t.label)}</span>${esc(t.text)}</span>`).join('')}</p>` : '';
+        `<span><span class="tag tag-${k}">${esc(t.label)}</span>${esc(t.text || '')}</span>`).join('')}</p>` : '';
     const chips = x.tabs.map((t, i) =>
       `<button type="button" class="chip" role="tab" id="x-${id}-${i}" aria-selected="${i === 0}" aria-controls="x-${id}-panel" tabindex="${i === 0 ? 0 : -1}" data-i="${i}">${esc(t.label)}</button>`).join('');
     return `<section class="explorer" data-explorer="${id}">
       <h2>${inline(x.title)}</h2>
-      <p class="intro">${inline(x.intro)}</p>
+      ${x.intro ? `<p class="intro">${inline(x.intro)}</p>` : ''}
       ${legend}
       <p class="x-label" id="x-${id}-label">${esc(x.tabLabel)}</p>
       <div class="chips" role="tablist" aria-labelledby="x-${id}-label">${chips}</div>

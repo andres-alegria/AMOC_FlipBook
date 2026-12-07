@@ -111,18 +111,22 @@ button { font: inherit; color: inherit; }
 .tabs::-webkit-scrollbar { display: none; }
 
 .tab {
-  flex: none;
+  flex: 0 1 auto;                 /* long chapter names shrink and wrap onto two lines */
+  max-width: 13rem;               /* widest a tab gets; adjust here */
   border: 0;
   background: none;
-  padding: 0 0.7rem;
-  font-size: 0.84rem;
+  padding: 0.3rem 0.65rem;
+  font-size: 0.8rem;              /* tab text size */
   font-weight: 600;
+  line-height: 1.2;
+  text-align: left;
+  text-wrap: balance;
   color: var(--on-night-muted);
   cursor: pointer;
-  white-space: nowrap;
   border-bottom: 2px solid transparent; /* active marker colour set below */
   transition: color 150ms ease, border-color 150ms ease;
 }
+.tab:not(:has(.tab-n)) { flex-shrink: 0; }   /* the short unnumbered tabs stay on one line */
 .tab .tab-n { color: var(--ridge-red); margin-right: 0.35em; } /* chapter number colour */
 .tab[aria-current='true'] { color: var(--on-night); border-bottom-color: var(--on-night); }
 @media (hover: hover) and (pointer: fine) {
@@ -468,7 +472,10 @@ button { font: inherit; color: inherit; }
 }
 .box > h3 { margin: 0 0 0.6em; font-size: 1.3em; }
 .box p { font-size: 1.05em; }
-.box.has-inset .box-body { display: grid; grid-template-columns: 1fr 34%; gap: 1.4em; align-items: start; }
+/* the inset sits top right and the text wraps around and below it */
+.box-text { display: flow-root; }
+.box-inset { float: right; width: 36%; margin: 0.15em 0 0.7em 1.4em; } /* inset width */
+.box-inset .placeholder { aspect-ratio: 4 / 5; }
 .box .words { grid-template-columns: 1fr 1fr; gap: 1.1em 1.6em; margin: 0.9em 0 0.4em; }
 .box .word { font-size: 2em; color: var(--night); }
 .box .word b { color: var(--signal-ink); }  /* the letters that spell AMOC, on a light box */
@@ -524,6 +531,10 @@ button { font: inherit; color: inherit; }
 }
 .contents .major button { font-weight: 700; font-size: 1.16em; color: var(--night); border-bottom-color: var(--rule); }
 .contents .pg { font-variant-numeric: tabular-nums; color: var(--ink-muted); font-weight: 600; }
+.contents li { break-inside: avoid; }
+.contents .major { break-after: avoid; }
+/* a section that is not in the book yet: listed, not linked */
+.contents .entry { display: block; padding: 0.28em 0; font-size: 1.04em; color: var(--ink-muted); } /* colour of unlinked entries */
 @media (hover: hover) and (pointer: fine) {
   .contents button:hover { color: var(--atlantic); }
 }
@@ -548,7 +559,7 @@ button { font: inherit; color: inherit; }
 .explorer { display: flex; flex-direction: column; height: 100%; }
 .explorer > p.intro { font-size: 1.08em; margin-bottom: 1em; max-width: 40em; }
 .x-label { margin: 0 0 0.45em; font-size: 0.8em; font-weight: 700; color: var(--ink-muted); }
-.chips { display: flex; flex-wrap: wrap; gap: 0.4em; margin-bottom: 1.2em; }
+.chips { display: flex; flex-wrap: wrap; gap: 0.4em; margin-bottom: 1em; } /* space under the selector chips */
 .chip {
   border: 1px solid var(--rule);
   border-radius: var(--radius);
@@ -687,7 +698,7 @@ button { font: inherit; color: inherit; }
 .mode-read .word { font-size: 2.6em; }
 .mode-read .folio { bottom: 1.3em; left: 1.4em; right: 1.4em; }
 .mode-read .page.is-blank { display: none; }
-.mode-read .box.has-inset .box-body { grid-template-columns: 1fr; }
+.mode-read .box-inset { float: none; width: auto; margin: 0.6em 0 0.9em; }
 .mode-read .box .placeholder { aspect-ratio: 16 / 9; }
 .mode-read .box .words { grid-template-columns: 1fr; }
 .mode-read .logos-row { height: 2.2em; }

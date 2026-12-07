@@ -8,69 +8,66 @@
      {g:key|shown text}       -> glossary term (definition in CONTENT.glossary)
      {goto:7|shown text}      -> link to a page of the book
 
-   PROOF OF CONCEPT v0.2: only the cover, the figures and the boxes (key
+   PROOF OF CONCEPT v0.3: only the cover, the figures and the boxes (key
    messages, quotes, takeaways, tables) that Page_Structure_v0.pptx places
-   on each spread. Running text is left out for now. Box text comes from
-   Text_v0.docx, trimmed, footnotes left out. Wording is not final.
+   on each spread. Running text is left out for now.
+   Every visible line is verbatim from its source: Text_v0.docx (footnotes
+   left out), the cover artwork (AMOC_Cover_v1.ai) or the report overview
+   chart in Page_Structure_v0.pptx. "xxxxx" marks text the source has not
+   written yet, as Text_v0.docx itself does.
    ========================================================================== */
 
 window.CONTENT = {
   meta: {
     title: 'AMOC in Focus',
-    subtitle: 'Key findings of the AMOC in Focus Report',
-    deck: 'Observations, projections, challenges and solutions',
-    byline: 'A joint JPI Climate & JPI Oceans assessment',
-    runningHead: 'AMOC in Focus · Key findings',
+    subtitle: 'Key Findings of the AMOC in Focus-Report',
+    deck: 'Observations, Projections, Challenges and Solutions',
+    byline: 'A Joint JPI Climate & JPI Oceans Assessment',
+    runningHead: 'AMOC in Focus',
+    // back cover paragraphs
+    back: [
+      'This summary is based on the AMOC in Focus-Report, written by the 73 authors of the AMOC Assessment Initiative, who devoted their knowledge, expertise and time to the production of the AMOC in Focus Report. We thank everybody involved for their commitment.',
+      'Read the full AMOC in Focus Report here: www.xxxxx',
+      'The AMOC in Focus initiative is supported by the MAGICA project, funded by the European Union’s Horizon Europe Programme.',
+    ],
   },
 
-  /* Chapter tabs in the top bar. `start`–`end` are the chapter's pages;
-     the tab opens `go` if given, otherwise `start`. */
+  /* Chapter tabs in the top bar, named as in the contents of Text_v0.docx.
+     `title` is the chapter heading on the pages where the document's body
+     words it differently from its contents; `start`–`end` are the
+     chapter's pages. */
   chapters: [
-    { id: 'summary', label: 'Summary', start: 1, end: 6, go: 3 },
-    { id: 'what', n: 1, label: 'What is the AMOC?', title: 'What is the AMOC and why does it matter?', start: 7, end: 8, art: '50% 34%' },
-    { id: 'obs', n: 2, label: 'Observations', title: 'Observations and measurements', start: 9, end: 10, art: '38% 46%' },
-    { id: 'past', n: 3, label: 'The past', title: 'How has the AMOC changed during Earth’s history?', start: 11, end: 12, art: '62% 63%' },
-    { id: 'future', n: 4, label: 'The future', title: 'Future of the AMOC', start: 13, end: 16, art: '30% 22%' },
-    { id: 'risks', n: 5, label: 'Risks and impacts', title: 'Risks and impacts of a weakening AMOC', start: 17, end: 20, art: '56% 78%' },
-    { id: 'adapt', n: 6, label: 'Adaptation', title: 'Adaptation and governance', start: 21, end: 24, art: '44% 54%' },
+    { id: 'nutshell', label: 'In a nutshell', start: 3, end: 4 },
+    { id: 'about', label: 'About the Report', start: 5, end: 6 },
+    { id: 'what', n: 1, label: 'What is the AMOC and why does it matter?', start: 7, end: 8, art: '50% 34%' },
+    { id: 'obs', n: 2, label: 'Observations and measurements', start: 9, end: 10, art: '38% 46%' },
+    { id: 'past', n: 3, label: 'Lessons from the Past', title: 'How has the AMOC changed during Earth’s history?', start: 11, end: 12, art: '62% 63%' },
+    { id: 'future', n: 4, label: 'Future of the AMOC', start: 13, end: 16, art: '30% 22%' },
+    { id: 'risks', n: 5, label: 'Risks and Impacts of a weakening AMOC', title: 'Assessed risks and impacts of a weakening AMOC', start: 17, end: 20, art: '56% 78%' },
+    { id: 'adapt', n: 6, label: 'Adaptation and Governance', start: 21, end: 24, art: '44% 54%' },
   ],
 
+  /* The glossary boxes of Text_v0.docx */
   glossary: {
-    sverdrup: {
-      term: 'Sverdrup (Sv)',
-      text: 'The unit of AMOC strength. One Sverdrup is the movement of one million cubic metres of water per second. For comparison, the Amazon, the river with the greatest flow in the world, discharges on average 0.2 million cubic metres per second into the Atlantic.',
-    },
-    deepwater: {
-      term: 'Deep-water formation',
-      text: 'The cooling, sinking and turning of water masses in the North Atlantic and Nordic Seas, which feeds the deep, southward-flowing branch of the AMOC.',
-    },
     benthic: {
       term: 'Benthic carbon isotope records',
-      text: 'Foraminifera and other calcifying marine organisms store information about ocean circulation, biological productivity and the carbon cycle as carbon isotope ratios in their shells. Preserved in seafloor sediments, these shells let scientists reconstruct past ocean conditions.',
+      text: 'Foraminifera and other calcifying marine organisms preserve environmental information, such as changes in ocean circulation and biological productivity, as well as the state of the global carbon cycle, in the form of carbon isotope ratios in their calcite shells. As these shells are preserved in soft ocean sediments, the information they contain can be used to reconstruct past ocean conditions.',
     },
     tipping: {
       term: 'Tipping point',
-      text: 'A threshold beyond which change in part of a system, such as the AMOC, becomes self-perpetuating, leading to substantial, widespread, frequently abrupt and often irreversible change.',
+      text: 'A tipping point occurs when change in part of a system such as the AMOC becomes self-perpetuating beyond a threshold, leading to substantial, widespread, frequently abrupt and often irreversible impact or change.',
     },
     ipcc: {
       term: 'IPCC',
-      text: 'The Intergovernmental Panel on Climate Change, the United Nations body for assessing the science related to climate change, its impacts and future risks, and options for adaptation and mitigation.',
-    },
-    storyline: {
-      term: 'Storyline',
-      text: 'A self-consistent and plausible unfolding of AMOC weakening over decades to centuries. Storylines are not forecasts or predictions; they help to understand risk and to assess responses despite deep uncertainty.',
-    },
-    itcz: {
-      term: 'Intertropical Convergence Zone (ITCZ)',
-      text: 'The belt of maximum rainfall in the Tropics. Its position steers the monsoons and the rainy seasons of many tropical regions.',
+      text: 'Acronym for the Intergovernmental Panel on Climate Change. The panel is the United Nations body for assessing the science related to climate change. It provides regular assessments of the scientific basis of climate change, its impacts and future risks, and options for adaptation and mitigation.',
     },
     dsl: {
-      term: 'Dynamic sea-level rise',
-      text: 'Regional sea-level change caused by shifts in ocean circulation, winds and local water density, rather than by the total gain in ocean mass alone.',
+      term: 'dynamic sea-level rise',
+      text: 'is regional sea-level change caused by shifts in ocean circulation, winds, and local water density rather than total ocean mass gain alone.',
     },
     maladaptation: {
-      term: 'Maladaptation',
-      text: 'Poorly planned adaptation actions through which people become even more vulnerable to the risks and impacts of climate change.',
+      term: 'maladaptative',
+      text: 'poorly planned adaptation actions through which people become even more vulnerable to the risks and impacts of climate change.',
     },
   },
 
@@ -100,84 +97,103 @@ window.CONTENT = {
              words | contents | compare | explorer | howto | imprint |
              logos | box | placeholder
      A block with bottom: true (and a closing takeaways box) sits at the
-     foot of the page.
+     foot of the page. A takeaways box takes its heading from `title`.
      ------------------------------------------------------------------------ */
   pages: [
     /* 0 */ { type: 'cover' },
 
-    /* 1: inside cover */ { chapter: 'summary', blocks: [
+    /* 1: inside cover (Text_v0: "Page U1 - Formalities") */ { blocks: [
       { t: 'logos' },
       { t: 'imprint', rows: [
+        ['Copyright and Disclaimer', '© xxxx Final Content is the responsibility of the Scientific Steering Committee of the AMOC in Focus Report'],
         ['Text', 'Sina Löschke & Elvira Poloczanska'],
-        ['Graphics & layout', 'Andrés Alegría'],
-        ['Review', 'Scientific Steering Committee of the AMOC in Focus Report: Gerard D. McCarthy, Hans-Otto Pörtner, Katinka Bellomo, Frédéric Cyr, Steven Dauwe, Marion Devilliers, Siri Hallstrøm Eriksen, N. Penny Holliday, Gerrit Lohmann, Audrey Morley, Paul G. Myers, Camille Parmesan, Jon Robson, Tido Semmler, Didier Swingedouw, Zinta Zommers'],
-        ['Copyright and disclaimer', 'To be added'],
-        ['Suggested citation', 'To be added'],
-        ['Acknowledgements', 'To be added'],
+        ['Graphics & Layout', 'Andrés Alegría'],
+        ['Review', 'Scientific Steering Committee of the AMOC in Focus Report – Gerard D. McCarthy, Hans-Otto Pörtner, Katinka Bellomo, Frédéric Cyr, Steven Dauwe, Marion Devilliers, Siri Hallstrøm Eriksen, N. Penny Holliday, Gerrit Lohmann, Audrey Morley, Paul G. Myers, Camille Parmesan, Jon Robson, Tido Semmler, Didier Swingedouw, Zinta Zommers'],
+        ['Suggested citations', 'xxxxx'],
       ] },
     ] },
 
-    /* 2 */ { chapter: 'summary', blocks: [
+    /* 2: the contents list of Text_v0.docx, word for word. Page numbers only
+       for sections this version of the book shows. */
+    /* 2 */ { cols: 2, blocks: [
       { t: 'h2', text: 'Contents' },
       { t: 'contents', items: [
-        { label: 'Key messages', page: 3 },
-        { label: 'Implications for policymakers', page: 4 },
-        { label: 'About this report', page: 5 },
-        { label: 'The report at a glance', page: 6 },
-        { label: '1 · What is the AMOC and why does it matter?', page: 7, major: true },
+        { label: 'In a nutshell', page: 3, major: true },
+        { label: 'Key Messages of the AMOC in Focus Report', page: 3 },
+        { label: 'Implications for Policy Makers', page: 4 },
+        { label: 'About the Report', page: 5, major: true },
+        { label: 'Focusing on the AMOC' },
+        { label: 'The AMOC translated', page: 5 },
+        { label: 'What is the AMOC and why does it matter?', page: 7, major: true },
+        { label: 'The Atlantic’s key engine for a stable climate' },
         { label: 'Not just one, but many ocean currents', page: 8 },
-        { label: '2 · Observations and measurements', page: 9, major: true },
-        { label: 'The challenge to detect long-term changes', page: 10 },
-        { label: '3 · How has the AMOC changed during Earth’s history?', page: 11, major: true },
+        { label: 'Locking CO2 away in the deep Atlantic Ocean' },
+        { label: 'Observations and measurements', page: 9, major: true },
+        { label: 'Observing an entire ocean' },
+        { label: 'Strong fluctuations and a first warning signal' },
+        { label: 'The challenge to detect long-term changes of the AMOC', page: 10 },
+        { label: 'Lessons from the Past', page: 11, major: true },
+        { label: 'Major shifts from strong to very weak' },
         { label: 'What is causing the AMOC’s instability?', page: 12 },
-        { label: '4 · Future of the AMOC', page: 13, major: true },
+        { label: 'Future of the AMOC', page: 13, major: true },
+        { label: 'The expected weakening and missing pieces' },
         { label: 'Is the AMOC already weakening?', page: 14 },
-        { label: 'The uncertain origin of the cooling patch', page: 15 },
-        { label: 'Two storylines of plausible AMOC futures', page: 16 },
-        { label: '5 · Risks and impacts of a weakening AMOC', page: 17, major: true },
-        { label: 'Explore: impacts in your region', page: 18 },
+        { label: 'Can the AMOC collapse or shut down?' },
+        { label: 'Key factors of scientific uncertainty' },
+        { label: 'Two storylines to explain plausible AMOC futures', page: 16 },
+        { label: 'Risks and Impacts of a weakening AMOC', page: 17, major: true },
+        { label: 'Chain reactions in the Earth’s climate systems' },
+        { label: 'Accelerating risks and impacts of climate change' },
         { label: 'A slowdown of the Atlantic’s nutrient stream', page: 19 },
-        { label: '6 · Adaptation and governance', page: 21, major: true },
+        { label: 'Adaptation and Governance', page: 21, major: true },
+        { label: 'A growing number of challenges' },
+        { label: 'Impacting the cornerstones of human life' },
+        { label: 'A reduced availability of food' },
+        { label: 'Fewer fish to catch in the ocean' },
         { label: 'The risks are real, even if they are uncertain', page: 23 },
+        { label: 'Anticipating and preparing for impacts of an AMOC weakening' },
+        { label: 'Assessing Risks of AMOC weakening' },
+        { label: 'Governing under deep uncertainty' },
+        { label: 'Joint coordinated key actions' },
       ] },
     ] },
 
-    /* 3 */ { chapter: 'summary', tone: 'tint', blocks: [
-      { t: 'h2', text: 'Key messages' },
-      { t: 'list', big: true, items: [
-        'The many ocean currents that make up the Atlantic Meridional Overturning Circulation (AMOC) are a central regulator of Earth’s climate. For over 8,000 years they have helped keep northern Europe mild and rainfall patterns worldwide consistent. The AMOC is now expected to weaken over the coming decades in response to climate change.',
-        'We know that the AMOC will change, but not how or when. Detecting its weakening conclusively needs a well-funded, coordinated, standardised observation system alongside improved climate models.',
-        'As the AMOC weakens, impacts will differ across regions, ecosystems and social groups, in both degree and timing. These risks should be taken seriously in climate risk assessment and decision-making.',
-        'Human actions now will determine how much the AMOC weakens and how strongly lives, societies, infrastructure, ecosystems and food systems are affected. The key is to cut greenhouse gas emissions drastically and to adapt long before the changes begin.',
-        'Current and planned climate action is often insufficient, and will also need to take the consequences of a weakening AMOC into account.',
+    /* 3 */ { chapter: 'nutshell', tone: 'tint', blocks: [
+      { t: 'h2', text: 'Key Takeaways from the AMOC in Focus-Report' },
+      { t: 'list', items: [
+        'The large number of ocean currents that constitute the Atlantic Meridional Overturning Circulation (AMOC) are a central regulator of the Earth’s climate system. For over 8,000 years, they have contributed to the mild climate in northern Europe and to consistent snow and rainfall patterns worldwide, shaping life as we know it in many parts of the globe. However, the AMOC overall is now expected to weaken over the next decades in response to global climate change, which will have major consequences for climate and for ecosystems on land and in the ocean.',
+        'We know that the AMOC will change, but we don’t know how or when. To conclusively detect AMOC weakening, a well-funded, coordinated, standardised AMOC observation system must be established alongside improved climate models. These will enable the development of an early warning system and inform targeted adaptation and mitigation action.',
+        'As the AMOC weakens, impacts will be felt more acutely across regions, ecosystems and social groups, with different regions experiencing varying degrees and timings of change. Any risks associated with future changes should be taken seriously, making the fate of the AMOC and its consequences for ecosystems and societies a major concern for climate risk assessment and decision-making.',
+        'Current human actions will determine how much the AMOC will weaken and how strongly our lives, societies and infrastructures, and ecosystems and food systems will be impacted. The key to minimising risks and impacts is to drastically reduce our greenhouse gas emissions and adapt life sustaining infrastructure and processes to the expected changes long before these begin.',
+        'Current and planned climate action for adaptation and mitigation are often insufficient and will also need to take the consequences of a weakening AMOC into account.',
       ] },
     ] },
 
-    /* 4 */ { chapter: 'summary', blocks: [
-      { t: 'h2', text: 'Implications for policymakers' },
-      { t: 'list', big: true, numbered: true, items: [
-        '**Fight the cause.** Reducing greenhouse gas emissions must be our number one priority. Deep emission cuts can stabilise the AMOC and even allow it to recover in the future. But we must act now.',
-        '**Fund an early-warning system.** Invest jointly in a standardised, coordinated and basin-wide AMOC observation system and in improving climate models.',
-        '**Anticipate and act.** The weakening of the AMOC will create additional challenges for nature and society, on top of those posed by climate change. This must be taken into account in all decisions.',
-        '**Think ahead.** Planning for adaptation must start now. Infrastructure investment, spatial planning, food system transformation, coastal protection and the energy transition all need long planning horizons.',
-        '**Commit and collaborate.** Robust adaptation considers a wide range of futures, choosing actions that remain effective across most of them while limiting the costs of being wrong.',
+    /* 4 */ { chapter: 'nutshell', blocks: [
+      { t: 'h2', text: 'Implications for policy makers' },
+      { t: 'list', numbered: true, items: [
+        '**Fight the cause:** Reducing greenhouse gas emissions must be our number one priority. Deep emission cuts can stabilize the AMOC and even allow it to recover in the future. But we must act now.',
+        '**Fund an early-warning system:** Invest jointly in a standardised, coordinated and basin-wide AMOC observation system and in improving climate models.',
+        '**Anticipate and act:** The weakening of the AMOC will create additional challenges for nature and society, on top of the challenges posed by climate change. This must be taken into account in all decisions.',
+        '**Think ahead:** Planning for adaptation actions must start now in order to reduce AMOC risks. This is particularly important given that infrastructure investment, spatial planning, food system transformation, coastal protection, energy transformation and building resilience typically require long planning horizons.',
+        '**Commit and collaborate:** The key to developing robust adaptation planning is to consider a wide range of futures. The goal is to develop “robust” actions that remain effective across most possible futures, while limiting the costs of being wrong if unexpected changes occur.',
       ] },
     ] },
 
-    /* 5 */ { chapter: 'summary', blocks: [
+    /* 5 */ { chapter: 'about', blocks: [
       { t: 'h2', text: 'About this report' },
-      { t: 'box', title: 'The AMOC, translated', bottom: true, blocks: [
-        { t: 'p', text: 'Its full name is a real tongue-twister. Here is what it means.' },
+      { t: 'box', title: 'The AMOC translated', bottom: true, blocks: [
+        { t: 'p', text: 'The AMOC’s full name, Atlantic Meridional Overturning Circulation, is difficult to understand and a real tongue-twister. Here’s what it really means:' },
         { t: 'words', items: [
-          ['Atlantic', 'It is a phenomenon of the Atlantic Ocean.'],
-          ['Meridional', 'It spans the whole Atlantic, from the south up to the north and back again.'],
-          ['Overturning', 'Water turns over vertically: surface water flows north, then sinks and returns south as a deep flow.'],
-          ['Circulation', 'A large-scale, continuous pattern of moving water, travelling a circuit from the Southern Ocean to the Arctic.'],
+          ['Atlantic', 'It’s a phenomenon based in the Atlantic Ocean.'],
+          ['Meridional', 'It spans the entire Atlantic Ocean from the south up to the north and back again.'],
+          ['Overturning', 'Something is turned over. This refers to the vertical turning over of ocean water, a huge amount of ocean surface water flows north and then sinks to return south as deep-water flow.'],
+          ['Circulation', 'The large-scale continuous pattern of movement of ocean water. The AMOC flow is complex, but over long timescales, the water does move through a circuit stretching from the Southern Ocean to the Arctic.'],
         ] },
       ] },
     ] },
 
-    /* 6 */ { chapter: 'summary', blocks: [
+    /* 6 */ { chapter: 'about', blocks: [
       { t: 'explorer', id: 'report' },
     ] },
 
@@ -186,14 +202,17 @@ window.CONTENT = {
     ] },
 
     /* 8 */ { chapter: 'what', blocks: [
-      { t: 'box', title: 'Not just one, but many ocean currents', inset: { t: 'placeholder', text: 'Inset figure, to be decided' }, blocks: [
-        { t: 'p', text: 'The AMOC comprises a multitude of currents, from the surface to 5,000 metres depth, from small eddies to currents that travel thousands of kilometres. Some form circular gyres with strong western boundary currents, such as the Gulf Stream. Surface currents are mostly wind-driven; deeper currents are driven by differences in seawater density, caused by temperature and salinity.' },
-        { t: 'p', text: 'Individual components, such as the subpolar gyre, can respond in their own way, over days to centuries. Keeping this in mind helps to tell abrupt changes in one component from changes in the AMOC as a whole.' },
+      // the inset is the figure the box text calls "figure x"
+      { t: 'box', title: 'Not just one, but many ocean currents', inset: { t: 'placeholder', text: 'figure x' }, blocks: [
+        { t: 'p', text: 'The AMOC comprises a multitude of oceanic currents in the Atlantic. These currents operate at different depths, from the ocean surface to 5000 metres depth, and range in size from small swirls and eddies to large currents that travel thousands of kilometres.' },
+        { t: 'p', text: 'Some of these currents form circular ‘gyres’ with strong western boundary currents, such as the Gulf Stream, which is a prominent component of the AMOC. Other currents are slower and deeper return flows. Surface currents in the AMOC are predominantly wind-driven, whereas deeper currents are driven by seawater density differences caused by variations in water temperature and salinity.' },
+        { t: 'p', text: 'Individual AMOC components, such as the subpolar gyre (see figure x), may respond uniquely to changes in wind, air temperature, freshwater input, and ocean stratification. The many components of the AMOC may therefore evolve differently over timescales ranging from days to decades and centuries.' },
+        { t: 'p', text: 'Keeping this regional structure and complexity in mind is essential for understanding the mechanisms and impacts of a changing AMOC. It also helps distinguish abrupt changes in regional components from changes in the AMOC system as a whole.' },
       ] },
-      { t: 'takeaways', items: [
-        'The AMOC is the combined motion of many upper and lower ocean currents, transporting water and heat between the South Atlantic and the Arctic.',
-        'For the climates of North America and Europe, its most important aspect is the northward heat transport and the heat released to the atmosphere.',
-        'Individual components of the AMOC can change in their own way, and respond faster to global warming than the whole system.',
+      { t: 'takeaways', title: 'Key Takeaways', items: [
+        'The AMOC is the collective motion of a large number of upper and lower ocean currents in the Atlantic, forming an ocean scale circulation system that transports water and heat between the South Atlantic and the Arctic Ocean.',
+        'For regional climates across North America and Europe, the most important aspect of the AMOC is its northward heat transport and resulting heat release to the atmosphere.',
+        'Individual components of the AMOC can change in their own way and respond faster to global warming than the whole AMOC.',
       ] },
     ] },
 
@@ -202,28 +221,28 @@ window.CONTENT = {
     ] },
 
     /* 10 */ { chapter: 'obs', blocks: [
-      { t: 'h2', text: 'The challenge to detect long-term changes' },
-      { t: 'quote', text: 'To conclusively detect AMOC weakening, a well-funded, coordinated, standardised AMOC observation system must be established alongside improved climate models.', source: 'AMOC in Focus Report' },
-      { t: 'fig', id: 'variability', narrow: true },
-      { t: 'takeaways', items: [
-        'Our records remain too short to tell whether the weakening detected at the RAPID array is a response to climate change, natural variability, or both.',
-        'Detecting clear signals needs sustained observations over the coming decades, coupled with improved ocean and climate models.',
-        'Continued funding for observing systems at multiple latitudes is essential: data lost through funding gaps can never be recovered.',
+      { t: 'h2', text: 'The challenge to detect long-term changes of the AMOC' },
+      { t: 'quote', text: 'To conclusively detect AMOC weakening, a well-funded, coordinated, standardised AMOC observation system must be established alongside improved climate models. These will enable the development of an early warning system and inform targeted adaptation and mitigation action.', source: 'AMOC in Focus Report' },
+      { t: 'fig', id: 'variability', width: '58%' },
+      { t: 'takeaways', title: 'Key Takeaways', items: [
+        'Despite major investments in AMOC observations, our records remain too short to determine whether the small but significant AMOC weakening already detected at the RAPID array reflects a weakening as response to climate change, natural variability, or a combination of both.',
+        'In order to detect clear signals of AMOC change, sustained observations are required over the coming decades, coupled with improved ocean and climate models. This will help to build a better understanding of the processes that stabilise or destabilise the AMOC in the past, present and future.',
+        'Continued and expanded funding for Atlantic observing systems at multiple latitudes, and research cruises in key deep-water formation regions is therefore essential, as data lost through funding gaps can never be recovered.',
       ] },
     ] },
 
     /* 11 */ { chapter: 'past', opener: 'past', blocks: [
-      { t: 'fig', id: 'storylines-past', title: 'Deep ocean circulation across five warm periods' },
+      { t: 'fig', id: 'storylines-past' },
     ] },
 
     /* 12 */ { chapter: 'past', blocks: [
       { t: 'h2', text: 'What is causing the AMOC’s instability?' },
-      { t: 'quote', text: 'Geological evidence demonstrates that AMOC strength and components can, and have, changed abruptly during periods both warmer and colder than present over the past 450,000 years.', source: 'AMOC in Focus Report, Chapter 2' },
+      { t: 'quote', text: 'Geological evidence demonstrates that AMOC strength and components can, and have, changed abruptly during periods both warmer and colder than present over the past 450,000 years with major consequences for climate and ecosystems.', source: 'AMOC in Focus Report, Chapter 2' },
       { t: 'fig', id: 'mechanisms', narrow: true },
-      { t: 'takeaways', items: [
-        'The last 8,000 years, during which human civilisation developed, had a remarkably stable AMOC.',
-        'Large and rapid changes over the past 100,000 years and more show that the AMOC can shift from strong to very weak in the real world.',
-        'Such abrupt past changes, and the tipping behaviour seen in some climate models, raise concern because the same processes are expected to play out under current climate change.',
+      { t: 'takeaways', title: 'Our Key Takeaways', items: [
+        'The last 8000 years during which human civilization developed and spread across the world were characterized by a remarkably stable AMOC.',
+        'Large and rapid changes over the past 100,000+ years demonstrate that the AMOC can undergo substantial shifts from strong to very weak in the real world.',
+        'The identification of such abrupt changes in the AMOC as well as the risk of tipping-point behaviour as seen in some climate models, has raised concerns about the possibility of future weakening and instability of the AMOC. This is because the processes and mechanisms we have seen in the past are expected to play out under current climate change.',
       ] },
     ] },
 
@@ -232,7 +251,7 @@ window.CONTENT = {
     /* 14 */ { chapter: 'future', blocks: [
       { t: 'h2', text: 'Is the AMOC already weakening?' },
       { t: 'fig', id: 'rapid-models' },
-      { t: 'quote', text: 'The scientific community is in broad agreement that continued global warming due to human emissions of greenhouse gases will weaken the Atlantic Meridional Overturning Circulation within this century.', source: 'AMOC in Focus Report, Chapter 1' },
+      { t: 'quote', text: 'The scientific community is in broad agreement that continued global warming due to human emissions of greenhouse gases will weaken the Atlantic Meridional Overturning Circulation within this century', source: 'AMOC in Focus Report, Chapter 1' },
     ] },
 
     /* 15 */ { chapter: 'future', blocks: [
@@ -241,9 +260,10 @@ window.CONTENT = {
     ] },
 
     /* 16 */ { chapter: 'future', blocks: [
-      { t: 'h2', text: 'Two storylines of plausible AMOC futures' },
-      { t: 'fig', id: 'storylines-future', title: 'Projected change in AMOC strength defines the two storylines' },
-      { t: 'takeaways', items: [], pending: 'Not written yet: Text_v0 has no takeaways for this chapter.' },
+      { t: 'h2', text: 'Two storylines to explain plausible AMOC futures' },
+      { t: 'fig', id: 'storylines-future' },
+      // Text_v0 has no takeaways for this chapter yet
+      { t: 'takeaways', title: 'Key Takeaways', items: [], pending: 'xxxxx' },
     ] },
 
     /* 17 */ { chapter: 'risks', opener: 'risks', blocks: [
@@ -251,7 +271,7 @@ window.CONTENT = {
     ] },
 
     /* 18 */ { chapter: 'risks', blocks: [
-      { t: 'quote', text: 'A substantial weakening of the AMOC would have widespread consequences, from northern European climate to Atlantic coast sea levels to African and Asian monsoon systems.', source: 'AMOC in Focus Report, Chapter 1' },
+      { t: 'quote', text: 'A substantial weakening of the AMOC would have widespread consequences - from northern European climate, to Atlantic coast sea levels, to African and Asian monsoon systems - with far-reaching impacts for ecosystems and societies globally. Thus, the evolution of the AMOC is a major concern for climate risk assessment and decision-making.', source: 'AMOC in Focus Report, Chapter 1' },
       { t: 'explorer', id: 'regions' },
     ] },
 
@@ -261,10 +281,11 @@ window.CONTENT = {
     ] },
 
     /* 20 */ { chapter: 'risks', blocks: [
-      { t: 'takeaways', items: [
-        'AMOC weakening does not cool the planet uniformly: it redistributes heat, water and nutrients, with regional impacts that grow with the degree of weakening.',
-        'The clearest impacts include cooling and storminess over the North Atlantic and Europe, shifting monsoons, contrasting rainfall in Amazonia and higher seas along North Atlantic coasts.',
-        'Even a moderate weakening would be felt worldwide; the most extreme impacts come with substantial weakening.',
+      { t: 'takeaways', title: 'Our Key Takeaways', items: [
+        'Our report reinforces that AMOC weakening does not produce a uniform cooling signal, but rather redistributes heat, water and biogeochemical properties across the climate system, generating geographically differentiated impacts whose magnitude generally increases with the degree of AMOC weakening.',
+        'The strongest and most consistently identified regional impacts include cooling and altered storminess over the North Atlantic and Europe, shifts in tropical rainfall affecting the Sahel and Asian monsoon regions, contrasting precipitation responses across Amazonia, and dynamic sea-level increases along North Atlantic coastlines.',
+        'If the AMOC weakens even moderately, the impacts would be felt not only around the North Atlantic, but also worldwide. The larger the AMOC weakening, the stronger the impacts will be, with most extreme impacts under a substantially weakening AMOC',
+        'A substantial weakening of the AMOC would alter the spatial and temporal expression of climate change in the Atlantic Region and beyond.',
       ] },
     ] },
 
@@ -280,11 +301,13 @@ window.CONTENT = {
     ] },
 
     /* 24 */ { chapter: 'adapt', blocks: [
-      { t: 'quote', text: 'Local impacts of AMOC weakening may trigger chain reactions across sectors and regions, posing systemic risks to food security, infrastructure, settlements, health, mobility, global trade and overall security.', source: 'AMOC in Focus Report, Chapter 6' },
-      { t: 'takeaways', items: [
-        'A substantial weakening can reverse the regional direction of climate change. Measures built for continued warming, such as energy systems planned for ever milder winters in northwestern Europe, may become {g:maladaptation|maladaptive} where winters cool instead.',
-        'Impacts and vulnerability will differ strongly across regions and social groups.',
-        'Planning must stay flexible enough to cope with changes in the direction and size of impacts.',
+      { t: 'quote', text: 'Local impacts of AMOC weakening may trigger chain reactions across sectors and regions, posing systemic risks to food security, industrial and critical infrastructure, settlements, health, mobility, global trade and overall security. This will challenge sustainable development worldwide.', source: 'AMOC in Focus Report, Chapter 6' },
+      { t: 'takeaways', title: 'Our Key Takeaways', items: [
+        'AMOC weakening can alter the magnitude, direction, seasonality and regional distribution of climate change, potentially enhancing or opposing projected changes in temperature, precipitation and other climate components.',
+        'We have developed a better understanding of how a weakening of the AMOC will affect our climate. However, we do not fully understand the societal consequences of these climate changes and how they will limit our capacity to adapt.',
+        'Impacts and vulnerabilities are expected to be highly differentiated across regions and social groups.',
+        'A substantial AMOC weakening can reverse the regional direction of climate change. Measures calibrated to a continuing warming trend, such as cooling-oriented building standards or energy systems planned for declining winter heating demand in Northwestern Europe, may become {g:maladaptation|maladaptive} where winters cool instead.',
+        'AMOC weakening requires that the inclusive, integrated, long term planning approaches for climate change increasingly accommodate flexible approaches able to cope with the changes in direction and magnitude of climate impacts, compounding and cascading risks, as well as inequity and socially differentiated vulnerability patterns.',
       ] },
     ] },
 
@@ -295,130 +318,131 @@ window.CONTENT = {
      EXPLORERS: one component, three uses (report, regions, cities). Each has tabs; each tab has rows.
      A row may carry a tag (e.g. reinforces / opposes) shown as a label,
      and `items` (a list) instead of `text`. A tab's `title` replaces its
-     label as the panel heading.
+     label as the panel heading. A legend shows only if the tags have `text`.
      ------------------------------------------------------------------------ */
   explorers: {
-    /* the full report's six chapters (from the overview chart in Page_Structure_v0.pptx) */
+    /* the report overview chart in Page_Structure_v0.pptx, word for word */
     report: {
-      title: 'The report at a glance',
-      intro: 'The full AMOC in Focus Report has six chapters. Choose one to see what it covers and what it assesses for the first time.',
+      title: 'Summary for Policy Maker',
       tabLabel: 'Chapter',
       tabs: [
-        { label: 'Chapter 1', title: 'The future of the Atlantic Ocean circulation matters to all of us', rows: [
-          { label: 'Key content', items: ['What is the AMOC?', 'Definitions and concepts', 'Myths about the Gulf Stream and the AMOC', 'Reasons for concern that the AMOC may become unstable', 'Known unknowns'] },
-          { label: 'New in this assessment', text: 'First assessment of how a moderately and a substantially weakened AMOC may affect the world.' },
+        { label: 'Chapter 1', title: 'The Future of the Atlantic Ocean Circulation Matters to All of Us', rows: [
+          { label: 'Key Content', items: ['What is the AMOC?', 'Definitions and concepts', 'Myths about the Gulf Stream & the AMOC', 'Reasons for concern that AMOC may become unstable', 'Known unknowns'] },
+          { label: 'What has been done for the first time?', text: 'First assessment of how a moderately and substantially weakened AMOC future may affect the world.' },
         ] },
         { label: 'Chapter 2', title: 'State of the AMOC', rows: [
-          { label: 'Key content', items: ['AMOC drivers', 'AMOC observations', 'Measured fluctuations', 'Causes and impacts of AMOC variability', 'Uncertainty and observational gaps', 'The AMOC in the past (reconstructions)'] },
-          { label: 'New in this assessment', text: 'Authors quantify natural AMOC variability across interannual to millennial timescales, based on evidence from observations, reanalyses and climate models, and evaluate whether a weakening signal in response to climate change is emerging.' },
+          { label: 'Key Content', items: ['AMOC drivers', 'AMOC observations', 'Measured fluctuations', 'Causes and Impacts of AMOC Variability', 'Uncertainty and observational gaps', 'AMOC in the past (Reconstructions)'] },
+          { label: 'What has been done for the first time?', text: 'Authors quantify natural AMOC variability across interannual to millennial timescales based on evidence from observations, reanalyses, and climate models and evaluate whether a weakening signal as response to climate change is emerging.' },
         ] },
-        { label: 'Chapter 3', title: 'The future of the AMOC', rows: [
-          { label: 'Key content', items: ['IPCC analysis and projections', 'Climate model projections', 'Expected regional AMOC changes', 'Confidence and uncertainty in AMOC projections and predictions', 'AMOC storylines'] },
-          { label: 'New in this assessment', text: 'Authors synthesise evidence from the climate model projections of the Sixth Coupled Model Intercomparison Project (CMIP6), process studies and observational constraints, to provide an updated assessment of how the AMOC may evolve in the future.' },
+        { label: 'Chapter 3', title: 'The Future of the AMOC', rows: [
+          { label: 'Key Content', items: ['IPCC analysis and projections', 'Climate model projections', 'Expected regional AMOC changes', 'Confidence and uncertainty in AMOC projections and predictions', 'AMOC storylines'] },
+          { label: 'What has been done for the first time?', text: 'Authors synthesise evidence from climate model projections from the Sixth Coupled Model Intercomparison Project (CMIP6), process studies, and observational constraints, to provide an updated assessment of how AMOC may evolve in the future.' },
         ] },
         { label: 'Chapter 4', title: 'Are we approaching an AMOC tipping point?', rows: [
-          { label: 'Key content', items: ['What is a tipping point?', 'The AMOC and tipping point risks', 'A risk-based assessment'] },
-          { label: 'New in this assessment', text: 'This chapter assesses AMOC tipping risk by integrating conceptual theory, climate model simulations, palaeoclimate evidence and observations.' },
+          { label: 'Key Content', items: ['What is a tipping point?', 'AMOC and tipping point risks', 'A risk-based assessment'] },
+          { label: 'What has been done for the first time?', text: 'This chapter assesses AMOC tipping risk by integrating conceptual theory, climate-model simulations, paleoclimate evidence, and observations.' },
         ] },
         { label: 'Chapter 5', title: 'Global impacts and risks of a weakened AMOC in projections of future anthropogenic climate change', rows: [
-          { label: 'Key content', items: ['Lines of evidence and new analysis', 'Impacts and risks of AMOC weakening on the atmosphere, the cryosphere, the ocean and ecosystems', 'Implications for humans'] },
-          { label: 'New in this assessment', text: 'This chapter assesses the impacts and risks of an AMOC weakening using multiple lines of evidence: idealised freshwater forcing experiments, climate model projections, geological climate data and a new analysis of CMIP6 simulations. Authors frame their assessment around physically plausible storylines, from moderate to substantial AMOC weakening during the 21st century.' },
+          { label: 'Key Content', items: ['Lines of evidence & new analysis', 'Impacts & risks of AMOC weakening on the atmosphere, the cryosphere, the ocean & ecosystems', 'implications for humans'] },
+          { label: 'What has been done for the first time?', text: 'This chapter assesses the impacts and risks of an AMOC weakening using multiple lines of evidence, including idealized freshwater forcing experiments, climate model projections, geological climate data, and a new analysis of Coupled Model Intercomparison Project Phase 6 (CMIP6) simulations. Authors frame their assessment around physically plausible storylines spanning moderate to substantial AMOC weakening during the 21st century.' },
         ] },
-        { label: 'Chapter 6', title: 'AMOC weakening: societal risks and responses under uncertainty', rows: [
-          { label: 'Key content', items: ['Societal impacts of AMOC weakening', 'Implications of cascading AMOC risks', 'Prospects for climate-resilient development under different AMOC futures', 'Key response options and the way forward'] },
-          { label: 'New in this assessment', text: 'This chapter considers what AMOC-related risks mean for mitigation, adaptation, equity and governance across regions and systems. Authors pay particular attention to decision-making under deep uncertainty, adaptation limits and the need to preserve future response options.' },
+        { label: 'Chapter 6', title: 'AMOC weakening: Societal risks and responses under uncertainty', rows: [
+          { label: 'Key Content', items: ['Societal impacts of AMOC weakening', 'Implications of cascading AMOC risks', 'Prospects for climate resilient development under different AMOC futures', 'Key response options and the way forward'] },
+          { label: 'What has been done for the first time?', text: 'This chapter considers the implications of AMOC-related risks for regions and systems for mitigation, adaptation, equity and governance. Authors pay particular attention to decision-making under deep uncertainty, adaptation limits and the need to preserve future response options.' },
         ] },
       ],
     },
 
+    /* the regions table of Text_v0.docx ("Elviras new table"), word for word */
     regions: {
-      title: 'What would a weakening AMOC mean for your region?',
-      intro: 'The report’s authors assessed how AMOC weakening changes the climate that global warming alone would bring. Choose a region.',
+      title: 'What impact will an AMOC weakening have on your home region?',
+      intro: 'Our author teams have assessed impacts of a weakening AMOC across regions, time periods and our two storylines – moderate versus substantial weakening.',
       tabLabel: 'Region',
       tags: {
-        opposes: { label: 'Opposes', text: 'works against the change expected from global warming' },
-        reinforces: { label: 'Reinforces', text: 'adds to the change expected from global warming' },
+        opposes: { label: 'OPPOSES' },
+        reinforces: { label: 'REINFORCES' },
       },
-      note: 'Confidence: medium for temperature and sea ice; low to medium for rainfall; medium for the direction of sea-level change, low for its size. Draft table, numbers under review.',
+      note: 'Temperature rates as °C per °C of global warming compared to baseline 1950-2000 (Medium confidence). Rainfall (Low to Medium confidence): mm day⁻¹ per °C of global warming compared to baseline of 1950-2000. Sea level rise (Medium confidence for direction, Low confidence for magnitude). Sea ice, snow, frost and permafrost (Medium confidence).',
       tabs: [
         { label: 'Arctic', rows: [
-          { label: 'Temperature', tag: 'opposes', text: 'Reduced warming where more sea ice survives.' },
-          { label: 'Sea level', tag: 'reinforces', text: 'Additional rise in the Arctic and North Atlantic.' },
-          { label: 'Ice and snow', tag: 'opposes', text: 'Slower sea-ice loss and delayed ice-free summers; slower permafrost thaw and loss of organic carbon.' },
+          { label: 'Temperature', tag: 'opposes', text: 'Reduced warming rate where more sea ice survives' },
+          { label: 'Sea level rise', tag: 'reinforces', text: 'Additional rise in the Arctic and North Atlantic' },
+          { label: 'Sea ice, snow, frost and permafrost', tag: 'opposes', text: 'Slower sea-ice loss; delayed ice-free summers; slower permafrost thaw and organic carbon loss' },
         ] },
         { label: 'Subpolar North Atlantic', rows: [
-          { label: 'Temperature', tag: 'opposes', text: 'Winter cooling (−0.24 °C per °C of global warming) cancels the warming trend; reduced warming in summer.' },
-          { label: 'Sea level', tag: 'reinforces', text: 'Small additional rise by 2100, larger beyond 2100.' },
-          { label: 'Ice and snow', tag: 'opposes', text: 'More sea ice and slower loss of winter sea ice in the Labrador and Nordic Seas.' },
+          { label: 'Temperature', tag: 'opposes', text: 'Cooling rate (-0.24°C) in winter (D,J,F) cancels global warming trend resulting in net winter cooling. Reduced warming rate (0.04°C) in summer (J,J,A)' },
+          { label: 'Sea level rise', tag: 'reinforces', text: 'Small additional rise by 2100 but larger beyond 2100' },
+          { label: 'Sea ice, snow, frost and permafrost', tag: 'opposes', text: 'Expansion of (winter?) sea ice extent and slower loss of winter sea ice in the Labrador and Nordic Seas' },
         ] },
-        { label: 'Northern Europe', rows: [
-          { label: 'Temperature', tag: 'opposes', text: 'Less winter warming in northern and northwestern Europe, and less summer warming in northwestern Europe.' },
-          { label: 'Sea level', tag: 'reinforces', text: 'Additional rise along the North Sea and the English east coast, with higher storm surges on the UK west coast.' },
-          { label: 'Ice and snow', tag: 'opposes', text: 'Longer snow cover, more frost days.' },
+        { label: 'Northern and northwestern Europe', rows: [
+          { label: 'Temperature', tag: 'opposes', text: 'Reduced rates of warming during winter (D,J,F) in N (0.62°C) and NW Europe and in summer (J,J,A) in NW Europe' },
+          { label: 'Sea level rise', tag: 'reinforces', text: 'Additional rise along the North Sea, English east coast with higher storm surges on UK West coast' },
+          { label: 'Sea ice, snow, frost and permafrost', tag: 'opposes', text: 'Longer snow cover, more frost days' },
         ] },
         { label: 'Central and southern Europe', rows: [
-          { label: 'Temperature', tag: 'opposes', text: 'Less winter warming.' },
+          { label: 'Temperature', tag: 'opposes', text: 'Reduced winter (D,J,F) warming rate' },
         ] },
         { label: 'North America', rows: [
-          { label: 'Temperature', tag: 'reinforces', text: 'Stronger summer warming in northern North America.' },
-          { label: 'Sea level', tag: 'reinforces', text: 'US East Coast: additional rise and more frequent coastal flooding.' },
+          { label: 'Temperature', tag: 'reinforces', text: 'Enhanced summer (J,J,A) warming rate in Northern North America' },
+          { label: 'Sea level rise', tag: 'reinforces', text: 'US East Coast: additional rise and more frequent coastal flooding' },
         ] },
         { label: 'West and Central Africa', rows: [
-          { label: 'Temperature', tag: 'reinforces', text: 'Stronger warming in Central Africa year-round and in West Africa in summer.' },
-          { label: 'Rainfall', tag: 'opposes', text: 'A drier summer monsoon (−0.14 mm per day per °C): projected wetting turns to drying, with a shorter wet season.' },
+          { label: 'Temperature', tag: 'reinforces', text: 'Enhanced D,J,F and J,J,A warming rates in C Africa and enhanced J,J,A warming rate in W Africa' },
+          { label: 'Rainfall', tag: 'opposes', text: 'Drier monsoon J,J,A (−0.14 mm day⁻¹). Projected wetting turns to drying; shorter wet season' },
         ] },
         { label: 'South Asia', rows: [
-          { label: 'Temperature', tag: 'reinforces', text: 'Stronger summer warming in India.' },
-          { label: 'Rainfall', tag: 'opposes', text: 'A drier summer monsoon (−0.08 mm per day per °C), with a shorter wet season.' },
+          { label: 'Temperature', tag: 'reinforces', text: 'Enhanced J,J,A warming rates in India' },
+          { label: 'Rainfall', tag: 'opposes', text: 'Drier monsoon J,J,A (−0.08 mm day⁻¹)\nshorter wet season' },
         ] },
         { label: 'South America', rows: [
-          { label: 'Rainfall', tag: 'opposes', text: 'A wetter monsoon and wetter northern South America; a less severe dry season over much of the Amazon, with mixed changes in the north.' },
+          { label: 'Rainfall', tag: 'opposes', text: 'J,J,A Wetter monsoon (+0.05 mm day⁻¹) and N. South America (+0.05 mm day⁻¹)\nLess severe dry season over much of the Amazon, mixed changes in northern Amazon' },
         ] },
         { label: 'Southern Ocean', rows: [
-          { label: 'Temperature', tag: 'reinforces', text: 'Stronger winter warming in the eastern Southern Ocean.' },
-          { label: 'Ice and snow', tag: 'reinforces', text: 'Faster loss of Antarctic sea ice.' },
+          { label: 'Temperature', tag: 'reinforces', text: 'E. Southern Ocean enhanced winter (J,J,A) warming rate' },
+          { label: 'Sea ice, snow, frost and permafrost', tag: 'reinforces', text: 'Enhanced Antarctic sea ice loss' },
         ] },
       ],
     },
 
+    /* Table 2 of Text_v0.docx, under the heading and first sentences of its box */
     cities: {
-      title: 'How would a weakening AMOC affect life in cities?',
-      intro: 'Cities and their infrastructure are central to human life, health and well-being, and exposed to a changing climate. Choose a function of the city to compare the two storylines.',
-      tabLabel: 'City function',
+      title: 'How will a weakening AMOC affect life in urban areas?',
+      intro: 'Cities and settlements, along with their associated infrastructure networks (transport, energy, water, etc.), are central to human life, health, and well-being. However, they are also vulnerable to changing climate components.',
+      tabLabel: 'System function',
       columns: true,
-      note: 'Plausible directions of change, not quantitative projections.',
+      note: 'Projected impacts should be viewed as plausible directional impacts, instead of quantitative projections on how urban systems and the built environment will be affected by AMOC weakening.',
       tabs: [
         { label: 'Flood safety and coastal protection', rows: [
-          { label: 'Moderate weakening', text: 'Sea-level rise, storm surges and extreme rain raise flood risk in many cities, broadly in line with climate change projections. Some additional regional sea-level rise along parts of the North Atlantic coast adds demands on coastal protection and drainage.' },
-          { label: 'Substantial weakening', text: 'Additional regional sea-level rise, especially on the US East Coast and North Sea coast, could challenge existing protection standards. Changing storm tracks and surges, combined with river and rain floods, could disrupt essential urban functions in low-lying cities.' },
+          { label: 'Moderate weakening', text: 'sea-level rise, storm surges and extreme precipitation increase the flooding risk in many urban areas, broadly in line with climate change projections. AMOC weakening may moderately contribute to additional dynamic sea level rise along parts of the North Atlantic coast, thereby putting increasing demands on coastal protection and water drainage capacity.' },
+          { label: 'Substantial weakening', text: 'Additional dynamic sea-level rise along parts of the North Atlantic, particularly the US East Coast and North Sea coast, could challenge existing protection standards. Changes in Euro-Atlantic storm tracks and storm surges may further modify coastal flood hazards, while interactions with riverine and pluvial flooding could compound risk to infrastructure and disrupt essential urban functions, particularly in densely populated low-lying areas.' },
         ] },
         { label: 'Buildings and housing', rows: [
-          { label: 'Moderate weakening', text: 'Buildings face more extreme heat and rain from climate change. In northern Europe, less winter warming may keep heating needs at today’s level.' },
-          { label: 'Substantial weakening', text: 'Less winter warming, possibly regional cooling, more frost days and longer snow cover could increase cold-related stress on buildings. Storms and coastal flooding may require changes to building standards.' },
+          { label: 'Moderate weakening', text: 'Buildings are exposed to increasing temperature and precipitation extremes associated with ongoing climate change. In northern Europe, reduced winter warming (Chapter 5; Table 6.1), may require maintaining cold weather and heating requirements.' },
+          { label: 'Substantial weakening', text: 'Reduced winter warming and, under some projections, regional cooling in northern and northwestern Europe, together with more frost days and longer snow cover, could increase cold-related stress on buildings and infrastructure. Changes in winter storminess and coastal flooding may further increase damage risks, potentially requiring adjustments to building standards and maintenance.' },
         ] },
-        { label: 'Transport', rows: [
-          { label: 'Moderate weakening', text: 'Roads, railways and public transport remain vulnerable to climate extremes. In northern Europe, cold and snow disruptions become more likely than in a warmer future.' },
-          { label: 'Substantial weakening', text: 'More frost, snow and winter storms, plus coastal flooding, could disrupt roads, railways and ports, cutting access to hospitals, schools and emergency services.' },
+        { label: 'Connection to transport networks', rows: [
+          { label: 'Moderate weakening', text: 'Roads, public transport and railways remain vulnerable to climate extremes linked to climate change. In northern Europe, reduced warming increases the risk for cold or snow-related disruptions relative to a warmer future.' },
+          { label: 'Substantial weakening', text: 'Reduced winter warming, more frost days and longer snow cover in northern and northwestern Europe could increase cold- and snow-related transport disruptions relative to a warmer future. Changes in winter storm tracks and additional coastal flooding could further affect roads, railways, ports and other critical transport networks, potentially disrupting access to hospitals, schools and emergency services.' },
         ] },
-        { label: 'Drainage and sewage', rows: [
-          { label: 'Moderate weakening', text: 'Extreme rain episodes stress drainage and sewage systems; regional dry spells strain water management.' },
-          { label: 'Substantial weakening', text: 'Drier summers in northern Europe, higher regional seas and storm surges change drainage needs and raise the risk of sewer flooding in coastal settlements. Frost threatens poorly insulated pipes.' },
+        { label: 'Water drainage and sewage systems', rows: [
+          { label: 'Moderate weakening', text: 'Extreme rain episodes may stress drainage and sewage systems. Regional dry spells stresses sustainable water management' },
+          { label: 'Substantial weakening', text: 'Regionally differentiated precipitation patterns, including drier summers in northern and northwestern Europe, could alter drainage and wastewater management requirements. Additional dynamic sea-level rise and storm surges may increase drainage constraints and the risk of sewer flooding in vulnerable coastal settlements. Frequent frost conditions could also increase risks to water and sewage infrastructure where systems are insufficiently isolated.' },
         ] },
-        { label: 'Drinking water', rows: [
-          { label: 'Moderate weakening', text: 'Changing rainfall and longer dry spells affect the supply of clean freshwater; AMOC weakening may shift these risks regionally.' },
-          { label: 'Substantial weakening', text: 'Less summer rain in northern Europe and weaker monsoons in West Africa and South Asia increase competition for water between cities, farms, energy and ecosystems. Higher seas push salt water into aquifers.' },
+        { label: 'Drinking water supply', rows: [
+          { label: 'Moderate weakening', text: 'Changes in precipitation and prolonged dry spells affect the availability of clean and freshwater. AMOC weakening may cause regional shifts in these risks to sustainable water management.' },
+          { label: 'Substantial weakening', text: 'Reduced summer precipitation and increased seasonal drought in parts of northern and northwestern Europe, together with weakened monsoon rainfall in West Africa and South Asia, could increase pressure on freshwater availability and competition between urban, agricultural, energy and ecosystem water demands. Additional dynamic sea-level rise may increase saltwater intrusion risks, while more frequent frost conditions could affect water supply infrastructure in northern regions.' },
         ] },
         { label: 'Energy demand', rows: [
-          { label: 'Moderate weakening', text: 'Climate change lowers heating demand and raises cooling demand. In northern Europe a smaller warming keeps heating demand higher for longer.' },
-          { label: 'Substantial weakening', text: 'Much less winter warming, or regional cooling, in northern Europe could raise heating demand and the risk of cold-related failures. Elsewhere, stronger warming raises cooling demand.' },
+          { label: 'Moderate weakening', text: 'Conventional climate change will reduce heating demand and increase cooling demand. In north/northwestern Europe, a moderate offset of this warming trend results in a prolonged heating demand during the cold months.' },
+          { label: 'Substantial weakening', text: 'Substantial AMOC weakening could strongly reduce winter warming in northern and northwestern Europe and, under some conditions, produce regional cooling and more frequent cold extremes. This could increase winter heating demand and require greater protection against cold-related infrastructure failures. Elsewhere, temperature responses differ, with enhanced warming in parts of North America and tropical regions, potentially increasing cooling demand.' },
         ] },
         { label: 'Health, livelihoods and equity', rows: [
-          { label: 'Moderate weakening', text: 'Poor housing, limited access to infrastructure and low adaptive capacity make low-income households and marginalised groups vulnerable to climate-driven disruptions.' },
-          { label: 'Substantial weakening', text: 'Changes in temperature, drought and flooding could deepen urban inequalities through higher heating or cooling costs, water insecurity and disrupted services, falling hardest on low-income households.' },
+          { label: 'Moderate weakening', text: 'Inequalities in housing standards, access to infrastructure, and poor adaptive capacity makes low-income households and marginalised social groups vulnerable to climate driven disruptions to critical urban infrastructure and services' },
+          { label: 'Substantial weakening', text: 'Regionally differentiated changes in temperature, drought and coastal flooding could exacerbate existing urban inequalities through increased heating or cooling costs, water insecurity, infrastructure damage and disruptions to essential services. Low-income households and marginalised groups may face disproportionate impacts because of inadequate housing, limited financial resources and dependence on shared infrastructure.' },
         ] },
-        { label: 'Access to services', rows: [
-          { label: 'Moderate weakening', text: 'Climate disruptions to urban services are increasing and can spread across systems; moderate weakening might change how often and where hazards strike.' },
-          { label: 'Substantial weakening', text: 'Repeated or prolonged extremes could cause cascading failures, through water rationing or power cuts that burden households unevenly, compromising access to healthcare and emergency services.' },
+        { label: 'Accessibility to urban services', rows: [
+          { label: 'Moderate weakening', text: 'Climate change related disruptions to urban services are increasing and have the capacity to propagate across systems. Moderate weakening might alter the frequency or regional expression of climate hazards.' },
+          { label: 'Substantial weakening', text: 'Simultaneous, repeated or prolonged climate extremes could result in cascading failures across interconnected systems, including through responses such as water rationing or load-shedding whose burdens fall unevenly across households. Such disruptions could compromise access to healthcare, emergency services and other essential urban functions, particularly where infrastructure redundancy and adaptive capacity are limited.' },
         ] },
       ],
     },
