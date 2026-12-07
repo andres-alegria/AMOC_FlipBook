@@ -33,17 +33,17 @@ window.CONTENT = {
   },
 
   /* Chapter tabs in the top bar, named as in the contents of Text_v0.docx.
-     `title` is the chapter heading on the pages where the document's body
-     words it differently from its contents; `start`–`end` are the
-     chapter's pages. */
+     Where the document's body words a heading differently, the contents
+     name is used everywhere. An optional `title` would replace the name on
+     the chapter's pages; `start`–`end` are the chapter's pages. */
   chapters: [
     { id: 'nutshell', label: 'In a nutshell', start: 3, end: 4 },
     { id: 'about', label: 'About the Report', start: 5, end: 6 },
     { id: 'what', n: 1, label: 'What is the AMOC and why does it matter?', start: 7, end: 8, art: '50% 34%' },
     { id: 'obs', n: 2, label: 'Observations and measurements', start: 9, end: 10, art: '38% 46%' },
-    { id: 'past', n: 3, label: 'Lessons from the Past', title: 'How has the AMOC changed during Earth’s history?', start: 11, end: 12, art: '62% 63%' },
+    { id: 'past', n: 3, label: 'Lessons from the Past', start: 11, end: 12, art: '62% 63%' },
     { id: 'future', n: 4, label: 'Future of the AMOC', start: 13, end: 16, art: '30% 22%' },
-    { id: 'risks', n: 5, label: 'Risks and Impacts of a weakening AMOC', title: 'Assessed risks and impacts of a weakening AMOC', start: 17, end: 20, art: '56% 78%' },
+    { id: 'risks', n: 5, label: 'Risks and Impacts of a weakening AMOC', start: 17, end: 20, art: '56% 78%' },
     { id: 'adapt', n: 6, label: 'Adaptation and Governance', start: 21, end: 24, art: '44% 54%' },
   ],
 
@@ -159,7 +159,7 @@ window.CONTENT = {
     ] },
 
     /* 3 */ { chapter: 'nutshell', tone: 'tint', blocks: [
-      { t: 'h2', text: 'Key Takeaways from the AMOC in Focus-Report' },
+      { t: 'h2', text: 'Key Messages of the AMOC in Focus Report' },
       { t: 'list', items: [
         'The large number of ocean currents that constitute the Atlantic Meridional Overturning Circulation (AMOC) are a central regulator of the Earth’s climate system. For over 8,000 years, they have contributed to the mild climate in northern Europe and to consistent snow and rainfall patterns worldwide, shaping life as we know it in many parts of the globe. However, the AMOC overall is now expected to weaken over the next decades in response to global climate change, which will have major consequences for climate and for ecosystems on land and in the ocean.',
         'We know that the AMOC will change, but we don’t know how or when. To conclusively detect AMOC weakening, a well-funded, coordinated, standardised AMOC observation system must be established alongside improved climate models. These will enable the development of an early warning system and inform targeted adaptation and mitigation action.',
@@ -170,7 +170,7 @@ window.CONTENT = {
     ] },
 
     /* 4 */ { chapter: 'nutshell', blocks: [
-      { t: 'h2', text: 'Implications for policy makers' },
+      { t: 'h2', text: 'Implications for Policy Makers' },
       { t: 'list', numbered: true, items: [
         '**Fight the cause:** Reducing greenhouse gas emissions must be our number one priority. Deep emission cuts can stabilize the AMOC and even allow it to recover in the future. But we must act now.',
         '**Fund an early-warning system:** Invest jointly in a standardised, coordinated and basin-wide AMOC observation system and in improving climate models.',
@@ -181,7 +181,7 @@ window.CONTENT = {
     ] },
 
     /* 5 */ { chapter: 'about', blocks: [
-      { t: 'h2', text: 'About this report' },
+      { t: 'h2', text: 'About the Report' },
       { t: 'box', title: 'The AMOC translated', bottom: true, blocks: [
         { t: 'p', text: 'The AMOC’s full name, Atlantic Meridional Overturning Circulation, is difficult to understand and a real tongue-twister. Here’s what it really means:' },
         { t: 'words', items: [
