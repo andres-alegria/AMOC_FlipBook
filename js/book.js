@@ -179,7 +179,7 @@
     const chips = x.tabs.map((t, i) =>
       `<button type="button" class="chip" role="tab" id="x-${id}-${i}" aria-selected="${i === 0}" aria-controls="x-${id}-panel" tabindex="${i === 0 ? 0 : -1}" data-i="${i}">${esc(t.label)}</button>`).join('');
     return `<section class="explorer" data-explorer="${id}">
-      <h2>${inline(x.title)}</h2>
+      ${x.title ? `<h2>${inline(x.title)}</h2>` : ''}
       ${x.intro ? `<p class="intro">${inline(x.intro)}</p>` : ''}
       ${legend}
       <p class="x-label" id="x-${id}-label">${esc(x.tabLabel)}</p>

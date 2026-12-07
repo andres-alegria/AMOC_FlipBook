@@ -318,12 +318,11 @@ window.CONTENT = {
      EXPLORERS: one component, three uses (report, regions, cities). Each has tabs; each tab has rows.
      A row may carry a tag (e.g. reinforces / opposes) shown as a label,
      and `items` (a list) instead of `text`. A tab's `title` replaces its
-     label as the panel heading. A legend shows only if the tags have `text`.
+     label as the panel heading. The explorer's own `title` is optional. A legend shows only if the tags have `text`.
      ------------------------------------------------------------------------ */
   explorers: {
     /* the report overview chart in Page_Structure_v0.pptx, word for word */
     report: {
-      title: 'Summary for Policy Maker',
       tabLabel: 'Chapter',
       tabs: [
         { label: 'Chapter 1', title: 'The Future of the Atlantic Ocean Circulation Matters to All of Us', rows: [
