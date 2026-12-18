@@ -98,7 +98,6 @@
       <div class="box-body"><div class="box-text">${b.inset ? `<div class="box-inset">${renderBlock(b.inset)}</div>` : ''}${b.blocks.map(renderBlock).join('')}</div></div></section>`,
     // marks where a figure that does not exist yet will go
     placeholder: (b) => `<div class="placeholder" role="img" aria-label="${esc(b.text)}"><span>${inline(b.text)}</span></div>`,
-    logos: () => LOGOS.replace('class="logos"', 'class="logos-row"'),
   };
   const renderBlock = (b) => (BLOCKS[b.t] ? BLOCKS[b.t](b) : '');
 
@@ -111,7 +110,7 @@
   const WAVE = '<svg class="wave" viewBox="0 0 595.276 841.89" preserveAspectRatio="none" aria-hidden="true" style="aspect-ratio:auto;height:100%"><path d="M -3.15 693.2 C 88.24 755.42 203.55 779.32 312.14 772.17 C 420.13 765.06 501.93 739 597.7 747.16 L 597.7 844.32 L -3.15 844.32 Z"/></svg>';
   const LOGOS = `<div class="logos">
       <img src="assets/cover/logo-amoc.png" alt="AMOC in Focus">
-      <img src="assets/cover/logo-jpi-oceans.png" alt="JPI Oceans">
+      <img class="logo-jpi-oceans" src="assets/cover/logo-jpi-oceans.png" alt="JPI Oceans">
       <img src="assets/cover/logo-jpi-climate.png" alt="JPI Climate">
       <img src="assets/cover/logo-un-decade.png" alt="UN Decade of Ocean Science for Sustainable Development 2021–2030">
     </div>`;
@@ -122,8 +121,6 @@
       <div class="cover-text">
         <h1>AMOC<br>in Focus</h1>
         <p class="cover-sub">${inline(m.subtitle)}</p>
-        <p class="cover-deck">${inline(m.deck)}</p>
-        <p class="cover-byline">${inline(m.byline)}</p>
       </div>
       ${WAVE}${LOGOS}`;
   }

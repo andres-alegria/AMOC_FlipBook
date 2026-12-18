@@ -496,10 +496,6 @@ button { font: inherit; color: inherit; }
   text-align: center;
 }
 
-/* --- partner logos on the inside cover: adjust logo height here ------------ */
-.logos-row { display: flex; justify-content: space-between; align-items: center; height: 3em; margin: 0 0 2.6em; }
-.logos-row img { height: 100%; width: auto; display: block; }
-
 /* --- "How to read" list on the inside cover --------------------------------- */
 .howto { margin: 0 0 1.6em; padding: 0; list-style: none; border-top: 1px solid var(--rule); }
 .howto li { padding: 0.55em 0; border-bottom: 1px solid var(--rule); }
@@ -618,12 +614,8 @@ button { font: inherit; color: inherit; }
 .cover-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .back .cover-art { opacity: 0.28; transform: scale(1.35) translate(-6%, 10%); } /* faded artwork on the back cover */
 .cover-text { position: absolute; left: 9.2%; top: 3.8%; right: 8%; }
-/* a soft halo of the night colour keeps small cover text clear of the ridge lines */
-.cover-deck, .cover-byline { text-shadow: 0 0 0.5em var(--night), 0 0 0.2em var(--night); }
 .cover h1 { margin: 0; font-size: 6.1em; line-height: 0.98; font-weight: 700; letter-spacing: -0.012em; }
 .cover-sub { margin: 0.6em 0 0.2em; font-size: 1.55em; line-height: 1.25; font-weight: 600; }
-.cover-deck { margin: 0; font-size: 1.15em; line-height: 1.35; color: var(--on-night-muted); max-width: 19em; }
-.cover-byline { margin: 0.7em 0 0; font-size: 0.95em; font-weight: 600; color: var(--on-night-muted); }
 .wave { position: absolute; left: 0; bottom: 0; width: 100%; height: auto; display: block; }
 .wave path { fill: var(--wave); }
 .logos {
@@ -637,6 +629,8 @@ button { font: inherit; color: inherit; }
   align-items: center;
 }
 .logos img { height: 100%; width: auto; display: block; }
+/* the wide JPI Oceans logo sits where the wave dips lowest: adjust its size here, keeping its light box below the wave's edge */
+.logos .logo-jpi-oceans { height: 82%; }
 
 .back-text { position: absolute; left: 9.2%; right: 9%; top: 7%; }
 .back-text h2 { color: var(--on-night); font-size: 2.6em; margin-bottom: 0.6em; }
@@ -701,7 +695,6 @@ button { font: inherit; color: inherit; }
 .mode-read .box-inset { float: none; width: auto; margin: 0.6em 0 0.9em; }
 .mode-read .box .placeholder { aspect-ratio: 16 / 9; }
 .mode-read .box .words { grid-template-columns: 1fr; }
-.mode-read .logos-row { height: 2.2em; }
 
 /* ==========================================================================
    Dialogs: all pages, enlarged figure, glossary

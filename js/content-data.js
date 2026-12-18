@@ -20,9 +20,7 @@
 window.CONTENT = {
   meta: {
     title: 'AMOC in Focus',
-    subtitle: 'Key Findings of the AMOC in Focus-Report',
-    deck: 'Observations, Projections, Challenges and Solutions',
-    byline: 'A Joint JPI Climate & JPI Oceans Assessment',
+    subtitle: 'Key Findings',
     runningHead: 'AMOC in Focus',
     // back cover paragraphs
     back: [
@@ -95,7 +93,7 @@ window.CONTENT = {
      blank: true leaves the page empty (hidden in the phone reading view).
      blocks: h2 | h3 | p | lead | list | fig | facts | quote | takeaways |
              words | contents | compare | explorer | howto | imprint |
-             logos | box | placeholder
+             box | placeholder
      A block with bottom: true (and a closing takeaways box) sits at the
      foot of the page. A takeaways box takes its heading from `title`.
      ------------------------------------------------------------------------ */
@@ -103,7 +101,6 @@ window.CONTENT = {
     /* 0 */ { type: 'cover' },
 
     /* 1: inside cover (Text_v0: "Page U1 - Formalities") */ { blocks: [
-      { t: 'logos' },
       { t: 'imprint', rows: [
         ['Copyright and Disclaimer', '© xxxx Final Content is the responsibility of the Scientific Steering Committee of the AMOC in Focus Report'],
         ['Text', 'Sina Löschke & Elvira Poloczanska'],
