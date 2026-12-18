@@ -349,7 +349,7 @@ window.CONTENT = {
       ],
     },
 
-    /* the regions table of Text_v0.docx ("Elviras new table"), word for word */
+    /* the regions table of Text_v0.docx, word for word */
     regions: {
       title: 'What impact will an AMOC weakening have on your home region?',
       intro: 'Our author teams have assessed impacts of a weakening AMOC across regions, time periods and our two storylines – moderate versus substantial weakening.',
