@@ -1,17 +1,17 @@
 #!/usr/bin/env bash
-# Make the ZIP that a host gets for a test: the files the book needs to run,
-# a README and a sample page with the book in a frame.
+# Make the ZIP that a host gets for a test: the files the book needs to run
+# and a README.
 #
 #   tools/make-zip.sh [out folder]
 #
-# It packs the last commit (not the working tree) as AMOC_FlipBook_test_<date>.zip.
+# It packs the last commit (not the working tree) as AMOC_FlipBook_test_<date>_<commit>.zip.
 # It stops when a packed file has uncommitted changes, when a file the book asks for
 # is missing, or when the book would contact another server.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 OUT=$(cd "${1:-.}" && pwd)
 DAY=$(date +%F)
-NAME=AMOC_FlipBook_test_$DAY
+NAME=AMOC_FlipBook_test_${DAY}_$(git rev-parse --short HEAD)
 ZIP="$OUT/$NAME.zip"
 BOOK=amoc-flipbook              # folder name on the server; the README uses it too
 [ -e "$ZIP" ] && { echo "Stopped: $ZIP already exists." >&2; exit 1; }
@@ -24,7 +24,6 @@ TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT
 PACK="$TMP/$NAME"
 mkdir -p "$PACK/$BOOK"
 git archive HEAD $RUNTIME | tar -x -C "$PACK/$BOOK"
-git show HEAD:tools/handover/embed-test.html > "$PACK/embed-test.html"
 git show HEAD:tools/handover/README.txt > "$PACK/README.txt"
 
 python3 - "$PACK" "$BOOK" "$DAY ($(git rev-parse --short HEAD))" <<'PY'
