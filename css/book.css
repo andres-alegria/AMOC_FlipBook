@@ -127,6 +127,8 @@ button { font: inherit; color: inherit; }
   transition: color 150ms ease, border-color 150ms ease;
 }
 .tab:not(:has(.tab-n)) { flex-shrink: 0; }   /* the short unnumbered tabs stay on one line */
+/* phones and tablets: the bar scrolls sideways, so names keep their width; adjust the switch point here */
+@media (max-width: 62rem) { .tab { flex-shrink: 0; } }
 .tab .tab-n { color: var(--ridge-red); margin-right: 0.35em; } /* chapter number colour */
 .tab[aria-current='true'] { color: var(--on-night); border-bottom-color: var(--on-night); }
 @media (hover: hover) and (pointer: fine) {
