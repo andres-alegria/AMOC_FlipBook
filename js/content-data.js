@@ -12,7 +12,7 @@
    messages, quotes, takeaways, tables) that Page_Structure_v0.pptx places
    on each spread. Running text is left out for now.
    Every visible line is verbatim from its source: Text_v0.docx (footnotes
-   left out), the cover artwork (AMOC_Cover_v1.ai) or the report overview
+   left out), the cover artwork or the report overview
    chart in Page_Structure_v0.pptx. "xxxxx" marks text the source has not
    written yet, as Text_v0.docx itself does.
    ========================================================================== */
