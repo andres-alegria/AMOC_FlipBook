@@ -67,7 +67,7 @@ To try the frame, upload embed-test.html next to the folder and open it.
 3. WHAT TO CHECK
 
   [ ] The cover appears, with the lettering in Open Sans and four logos
-  [ ] The arrows, the arrow keys and a swipe turn the pages
+  [ ] The arrows, the arrow keys and (on a tablet) a swipe turn the pages
   [ ] The chapter names at the top jump to the right chapter
   [ ] A click on a figure enlarges it
   [ ] The four buttons at the bottom right work (all pages, zoom out,
