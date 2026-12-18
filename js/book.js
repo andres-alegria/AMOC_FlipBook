@@ -350,6 +350,19 @@
      Navigation
      ========================================================================== */
 
+  // Scroll one box and nothing else. scrollIntoView would also move everything
+  // around it, including the host page when the book sits in an iframe there.
+  function scrollInside(box, el, how, behavior = 'auto') {
+    const b = box.getBoundingClientRect();
+    const e = el.getBoundingClientRect();
+    let left = 0;
+    let top = 0;
+    if (how === 'across') left = e.left < b.left ? e.left - b.left : Math.max(0, e.right - b.right);
+    else if (how === 'top') top = e.top - b.top;
+    else if (how === 'middle') top = (e.top + e.bottom - b.top - b.bottom) / 2;
+    if (left || top) box.scrollBy({ left, top, behavior });
+  }
+
   function updateChrome() {
     const vis = state.mode === 'read' ? [state.page] : visiblePages();
     const first = Math.min(...vis);
@@ -372,7 +385,7 @@
     const ch = chapterAt(ref);
     $$('.tab').forEach((t) => t.setAttribute('aria-current', ch && t.dataset.chapter === ch.id ? 'true' : 'false'));
     const cur = $('.tab[aria-current="true"]');
-    if (cur) cur.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    if (cur) scrollInside($('#tabs'), cur, 'across');
 
     history.replaceState(null, '', `#p${first}`);
   }
@@ -386,7 +399,7 @@
     finishTurn();
     if (state.mode === 'read') {
       state.page = target;
-      pages[target].scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'start' });
+      scrollInside(viewport, pages[target], 'top', reduceMotion.matches ? 'auto' : 'smooth');
       updateChrome();
       return;
     }
@@ -597,7 +610,7 @@
     });
     thumbs.showModal();
     const cur = $('.thumb[aria-current="true"]', thumbs);
-    if (cur) { cur.scrollIntoView({ block: 'center' }); cur.focus(); }
+    if (cur) { scrollInside(thumbs, cur, 'middle'); cur.focus({ preventScroll: true }); }
   }
 
   const lightbox = $('#lightbox');
@@ -713,7 +726,7 @@
   const fromHash = /^#p(\d+)$/.exec(location.hash);
   state.page = fromHash ? Math.min(N - 1, +fromHash[1]) : 0;
   layout();
-  if (state.mode === 'read' && state.page > 0) pages[state.page].scrollIntoView();
+  if (state.mode === 'read' && state.page > 0) scrollInside(viewport, pages[state.page], 'top');
 
   // overflow check for authors: add ?debug to the URL
   function checkOverflow() {
