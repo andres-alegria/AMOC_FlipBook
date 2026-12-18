@@ -297,7 +297,6 @@ button { font: inherit; color: inherit; }
   color: var(--ink-muted);
   font-variant-numeric: tabular-nums;
 }
-.at-left .folio, .face-back .folio { flex-direction: row-reverse; } /* page number on the outer edge */
 .tone-night .folio { color: var(--on-night-muted); }
 .folio-num { font-weight: 700; }
 

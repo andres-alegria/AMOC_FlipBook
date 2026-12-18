@@ -104,7 +104,11 @@
   function folio(i, p) {
     const ch = chapterOf(p.chapter);
     const label = ch ? (ch.title || ch.label) : C.meta.runningHead;
-    return `<div class="folio" aria-hidden="true"><span class="folio-num">${i}</span><span>${esc(label)}</span></div>`;
+    const num = `<span class="folio-num">${i}</span>`;
+    const text = `<span>${esc(label)}</span>`;
+    // page number on the outer edge, running text on the inner edge:
+    // odd pages sit on the left of a spread, even pages on the right
+    return `<div class="folio" aria-hidden="true">${i % 2 ? num + text : text + num}</div>`;
   }
 
   const WAVE = '<svg class="wave" viewBox="0 0 595.276 841.89" preserveAspectRatio="none" aria-hidden="true" style="aspect-ratio:auto;height:100%"><path d="M -3.15 693.2 C 88.24 755.42 203.55 779.32 312.14 772.17 C 420.13 765.06 501.93 739 597.7 747.16 L 597.7 844.32 L -3.15 844.32 Z"/></svg>';
